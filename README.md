@@ -69,6 +69,20 @@ To use your own profile and eligibility rules, copy `config/profile.example.yaml
 
 Every poll also records postings in a store (`aggregator/store.py`): one row per posting with `first_seen`, `last_seen` and `closed_at`. With `DATABASE_URL` set it writes to Postgres (`docker compose up -d`, schema in `sql/schema.sql`); without it, it writes `runtime/postings.json` with the same rules. A posting missing from a full board is closed, a posting missing from a keyword-scoped slice never is, and a posting that returns is reopened. A store failure is logged and counted as `store_errors` in the run summary, and the JSON state path keeps going. Set `TEST_DATABASE_URL` to run the store tests against Postgres too.
 
+### Demo
+
+`make demo` starts Postgres, polls the five boards in `config/sources.demo.yaml` into it, and runs the analyses. Without `make` (on Windows, for example):
+
+```
+docker compose up -d --wait
+set DATABASE_URL=postgresql://aggregator:aggregator@localhost:5433/aggregator
+set AGGREGATOR_SOURCES=config/sources.demo.yaml
+python aggregator/ats_poller.py --refresh-endpoints --bootstrap
+python scripts/analyze.py
+```
+
+`scripts/import_state.py runtime/poller_state.json --sources config/sources.yaml` loads a poller's whole JSON history into Postgres. `scripts/analyze.py --exclude-company NAME` (repeatable) leaves a source out of every analysis.
+
 ### Sample run
 
 Discovery and a bootstrap poll over five boards from the watchlist (2026-12-07):
@@ -84,9 +98,23 @@ run complete: checked=4 fetched_jobs=687 errors=1
 
 On the next run the dead Aircall board was reported as a stuck endpoint, which is how the watchlist gets corrected.
 
+## What six months of data showed
+
+I imported my own poller's history into Postgres: 228,990 postings from 325 companies, first seen between 2026-05-30 and 2026-12-07. The queries are in `sql/analysis/`. "Closed" means the posting disappeared from its employer's board, which is not the same as filled.
+
+**One source distorted everything at first.** The first pass said the median posting closed in 7.6 days, and Lever postings almost all closed at exactly 7 days. That looked like a collector bug. The cause was one company: Jobgether, itself a job aggregator, accounted for 107,231 of the 112,204 Lever rows and rotates its listings about weekly. The numbers below exclude it (`--exclude-company Jobgether`).
+
+**Postings stay up a long time.** The median closed posting was up for 42 days (middle half: 17 to 67 days). By platform: Lever 64, Greenhouse 55, Ashby 49, SmartRecruiters 26. Among postings that could be watched for long enough, 74% were still up after 30 days, 47% after 60 and 39% after 90. For Greenhouse boards those shares were 83%, 66% and 53%.
+
+**Roles get reposted.** 17,164 of 75,506 distinct (company, title) pairs appeared under more than one job id. Many of those are several openings posted the same day. Leaving same-day duplicates out, the median gap before the same title appears again is 19 days.
+
+**Most boards are fresh, some are not.** For Greenhouse, Ashby and SmartRecruiters, the median posting was first seen about 0.1 days (a few hours) after its published date, and Workday was at 0.7 days. Oracle HCM posting dates were already 13 days old when first seen. Sources added partway through the window count their existing backlog here, so this number is an upper bound.
+
+**Losing track is its own state.** 18,716 postings were never seen closing, because their source stopped being polled (the board moved or was dropped). The analyses treat them as censored at their last sighting rather than as still open. Before that fix, SmartRecruiters looked like a third of its postings were still up after 90 days; the real figure was under 4%.
+
 ## Tests
 
-`python -m pytest` runs the offline suite. It covers the Workday, Oracle HCM, NEOGOV and USAJobs adapters against saved responses, the poller's budgets, breakers, backoff and parking, eligibility parsing regressions (company-age years vs required years, pay ranges, senior titles), lead lifecycle and scoring, posting presence, source health, and atomic file writes.
+`python -m pytest` runs the offline suite. With `TEST_DATABASE_URL` set, the store and analysis tests also run against Postgres, each in a throwaway schema. The suite covers the Workday, Oracle HCM, NEOGOV and USAJobs adapters against saved responses, the poller's budgets, breakers, backoff and parking, eligibility parsing regressions (company-age years vs required years, pay ranges, senior titles), lead lifecycle and scoring, posting presence, source health, and atomic file writes.
 
 `scripts/check_public.py` is a publish gate, wired as a pre-commit hook (`git config core.hooksPath .githooks`). It fails the commit if any file holds personal data or private paths.
 

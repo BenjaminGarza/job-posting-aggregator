@@ -1,0 +1,28 @@
+# Five public boards for a quick first run (see Makefile demo target).
+sources:
+- company: Airtable
+  ats: greenhouse
+  url: https://job-boards.greenhouse.io/airtable
+  slug: airtable
+  api_url: https://boards-api.greenhouse.io/v1/boards/airtable/jobs?content=true
+  monitor_status: active
+- company: Asana
+  ats: greenhouse
+  url: https://job-boards.greenhouse.io/asana
+  slug: asana
+  api_url: https://boards-api.greenhouse.io/v1/boards/asana/jobs?content=true
+  monitor_status: active
+- company: Cloudflare
+  ats: greenhouse
+  url: https://job-boards.greenhouse.io/cloudflare
+- company: Contentsquare
+  ats: lever
+  url: https://jobs.lever.co/contentsquare
+  slug: contentsquare
+  api_url: https://api.lever.co/v0/postings/contentsquare?mode=json
+- company: 10x Team
+  ats: ashby
+  url: https://jobs.ashbyhq.com/10xteam
+  slug: 10xteam
+  api_url: https://api.ashbyhq.com/posting-api/job-board/10xteam
+  monitor_status: active

@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 import argparse
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -189,8 +190,13 @@ def job_count_for(ats: str, payload: Any) -> int:
 
 
 def load_sources(root: Path = ROOT) -> list[dict[str, Any]]:
-    """Load the watchlist entries from config/sources.yaml."""
-    path = root / "config" / "sources.yaml"
+    """Load the watchlist entries from config/sources.yaml.
+
+    AGGREGATOR_SOURCES points at a different watchlist file (the demo uses a
+    five-board list so a first run makes a handful of requests, not hundreds).
+    """
+    override = os.environ.get("AGGREGATOR_SOURCES")
+    path = Path(override) if override else root / "config" / "sources.yaml"
     with path.open("r", encoding="utf-8") as handle:
         doc = yaml.safe_load(handle) or {}
     sources = doc.get("sources") or []
