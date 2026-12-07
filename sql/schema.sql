@@ -33,3 +33,7 @@ CREATE TABLE IF NOT EXISTS postings (
 CREATE INDEX IF NOT EXISTS postings_company_title_idx ON postings (company, title_norm);
 CREATE INDEX IF NOT EXISTS postings_open_idx ON postings (company) WHERE closed_at IS NULL;
 CREATE INDEX IF NOT EXISTS postings_ats_idx ON postings (ats);
+
+-- the analyses scan and bucket by these timestamps
+CREATE INDEX IF NOT EXISTS postings_first_seen_idx ON postings (first_seen);
+CREATE INDEX IF NOT EXISTS postings_closed_at_idx ON postings (closed_at);
