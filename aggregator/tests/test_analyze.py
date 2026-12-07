@@ -325,3 +325,38 @@ def test_weekday_lists_all_seven_days(conn):
     assert list(rows) == ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     assert rows["Mon"]["published_pct"] == pytest.approx(100.0)
     assert rows["Sat"]["published_pct"] == pytest.approx(0.0)
+
+
+def test_title_families_rising_and_falling(conn):
+    # Five cohort companies, anchored across the whole window (01-01 to 04-01).
+    # Trend window 01-15 to 03-25, so the halves split on 02-18 12:00.
+    for n in range(5):
+        co = f"Co{n}"
+        add(conn, f"{co}-anchor", co, "Office Manager", ts(1, 1), last_seen=ts(4, 1))
+        for i in range(4):
+            add(conn, f"{co}-s1-{i}", co, "Senior Security Engineer, Cloud", ts(2, 1))
+            add(conn, f"{co}-b2-{i}", co, "Backend Engineer II (Payments)", ts(3, 1))
+        for i in range(8):
+            add(conn, f"{co}-s2-{i}", co, "Security Engineer", ts(3, 1))
+            add(conn, f"{co}-b1-{i}", co, "Backend Engineer", ts(2, 1))
+    rows = result(conn, "13_trend_title_families.sql")
+    rising = [r for r in rows if r["direction"] == "rising"][0]
+    falling = [r for r in rows if r["direction"] == "falling"][0]
+    assert (rising["family"], rising["first_half"], rising["second_half"]) == ("security engineer", 20, 40)
+    assert rising["change_pct"] == 100 and rising["companies"] == 5
+    assert rising["top_company_share_pct"] == 20
+    assert (falling["family"], falling["first_half"], falling["second_half"]) == ("backend engineer", 40, 20)
+    assert falling["change_pct"] == -50
+
+
+def test_posting_lifetime_censors_young_and_lost_postings(conn):
+    add(conn, "A", "C", "t", ts(1, 5), closed_at=ts(1, 15))     # up 10 days
+    add(conn, "B", "C", "t", ts(1, 5), last_seen=ts(4, 1))      # up the whole time
+    add(conn, "Y", "C", "t", ts(3, 20), last_seen=ts(4, 1))     # too young past day 12
+    add(conn, "L", "C", "t", ts(1, 5), last_seen=ts(1, 20))     # lost track after day 15
+    add(conn, "Z", "C", "t", ts(1, 1), last_seen=ts(1, 2))      # sets t0; dropped (first 2 days, no posted_at)
+    rows = {r["day"]: (r["observable"], float(r["still_up_pct"]))
+            for r in result(conn, "14_posting_lifetime.sql")}
+    assert rows[7] == (4, 100.0)
+    assert rows[14] == (3, pytest.approx(66.7))
+    assert rows[21] == (2, 50.0)

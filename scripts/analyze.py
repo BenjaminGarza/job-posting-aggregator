@@ -54,6 +54,11 @@ ANALYSES = [
      "Warm-up end versus the start of the final week. top4_delta is the four biggest growers combined."),
     ("11_trend_company_movers.sql", "Biggest growers and shrinkers", ""),
     ("12_weekday.sql", "Weekday published and first seen (%)", "US Eastern time."),
+    ("13_trend_title_families.sql", "Title families rising and falling",
+     "Same cohort. New postings in the first and second half of the trend window. Families need "
+     "60+ postings across 5+ companies. top_company_share_pct is the largest single employer's share of the change."),
+    ("14_posting_lifetime.sql", "How long postings stay up",
+     "Share of full-board postings still up N days after first seen, among those watched at least N days."),
 ]
 
 

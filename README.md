@@ -114,11 +114,67 @@ I imported my own poller's history into Postgres: 228,990 postings from 325 comp
 
 ### Trends
 
-The watchlist grew during the window, so a raw count of postings over time mostly measures how many boards were being polled. The trend queries (`sql/analysis/07` to `12`) use a fixed cohort instead: the 186 companies polled from the first two weeks through the final week. They skip the first 14 days, when most postings found were the backlog already up on first poll.
+The watchlist grew during the window, so a raw count of postings over time mostly measures how many boards were being polled. The trend queries (`sql/analysis/07` to `13`) use a fixed cohort instead: the 186 companies polled from the first two weeks through the final week. They skip the first 14 days, when most postings found were the backlog already up on first poll.
 
-**New postings were flat, and open postings crept up.** The cohort posted about 1,800 to 2,000 new roles a week from mid-June to mid-November, with no upward or downward trend. The busiest week was the one before Thanksgiving (2,278), and Thanksgiving week itself fell to 1,245, about a third below normal. The number of open postings on those boards rose 8% over the window, from 15,992 to 17,309.
+**New postings were flat, and open postings crept up.** The cohort posted about 1,800 to 2,000 new roles a week from mid-June to mid-November, with no upward or downward trend. The busiest week was the one before Thanksgiving (2,278), and Thanksgiving week itself fell to 1,245, about a third below normal.
+
+```mermaid
+xychart-beta
+    title "New postings per week, 186-company cohort"
+    x-axis ["Jun 15", "Jun 22", "Jun 29", "Jul 6", "Jul 13", "Jul 20", "Jul 27", "Aug 3", "Aug 10", "Aug 17", "Aug 24", "Aug 31", "Sep 7", "Sep 14", "Sep 21", "Sep 28", "Oct 5", "Oct 12", "Oct 19", "Oct 26", "Nov 2", "Nov 9", "Nov 16", "Nov 23", "Nov 30"]
+    y-axis "New postings" 0 --> 2400
+    line [1746, 1893, 1627, 1909, 1833, 1961, 1753, 1893, 1825, 1803, 1752, 1860, 1653, 1934, 1989, 1812, 1991, 1850, 1915, 1807, 2060, 2034, 2278, 1245, 1568]
+```
+
+The number of open postings on those boards rose 8% over the window, from 15,992 to 17,309.
+
+```mermaid
+xychart-beta
+    title "Open postings, 186-company cohort (axis starts at 15,000)"
+    x-axis ["Jun 13", "Jun 27", "Jul 11", "Jul 25", "Aug 8", "Aug 22", "Sep 5", "Sep 19", "Oct 3", "Oct 17", "Oct 31", "Nov 14", "Nov 28"]
+    y-axis "Open postings" 15000 --> 18000
+    line [15992, 16159, 16201, 16448, 16532, 16676, 16605, 17059, 17107, 17269, 17341, 17473, 17328]
+```
 
 **Four companies account for all of the growth.** 67 companies ended with more open postings than they started with and 101 ended with fewer. ServiceNow, Cloudflare, Stripe and Anthropic together added 1,393 open postings, more than the cohort's whole net gain of 1,317. The other 182 companies combined ended slightly below where they started.
+
+```mermaid
+xychart-beta
+    title "Change in open postings, mid-June to end of November"
+    x-axis ["ServiceNow", "Cloudflare", "Stripe", "Anthropic", "Qualtrics", "Formlabs"]
+    y-axis "Added postings" 0 --> 600
+    bar [537, 347, 269, 240, 130, 116]
+```
+
+**About half of postings are gone by eight weeks, and about a third never seem to come down.** The share of postings still up drops steadily for the first two months (76% at four weeks, 49% at eight) and then flattens: 39% were still up at 13 weeks and 36% at 18. Postings that stay up for months are probably evergreen roles that a company keeps open all year, though the data cannot tell those apart from roles that are slow to fill. This curve counts every full board, not only the cohort, and uses the same lost-track rule as above.
+
+```mermaid
+xychart-beta
+    title "Share of postings still up, by days since posted"
+    x-axis "Days since posted" ["0", "7", "14", "21", "28", "35", "42", "49", "56", "63", "70", "77", "84", "91", "98", "105", "112", "119", "126"]
+    y-axis "Still up (%)" 0 --> 100
+    line [100, 93.4, 87.4, 82.0, 76.2, 70.9, 66.1, 56.3, 49.1, 46.3, 43.9, 41.9, 40.3, 39.0, 38.0, 37.0, 36.2, 35.9, 35.6]
+```
+
+**Security engineers and recruiters rose; backend, DevOps and sales prospecting roles fell.** Titles are grouped into families (level words, numbers and team suffixes removed, so "Senior Software Engineer II, Payments" counts as "software engineer"), and each family's new postings are compared between the first and second half of the window, which had nearly equal totals (21,907 and 22,568). The table keeps families with at least 60 postings across 5 or more companies, and leaves out changes where one employer made up more than half of the swing (that dropped "analyst", which rose 250% almost entirely at one company).
+
+| Rising | First half | Second half | Change | Companies |
+| --- | ---: | ---: | ---: | ---: |
+| security engineer | 59 | 99 | +68% | 40 |
+| strategic account executive | 81 | 126 | +56% | 27 |
+| recruiter | 39 | 61 | +56% | 30 |
+
+| Falling | First half | Second half | Change | Companies |
+| --- | ---: | ---: | ---: | ---: |
+| backend engineer | 110 | 55 | -50% | 20 |
+| sales development representative | 107 | 61 | -43% | 49 |
+| devops engineer | 41 | 27 | -34% | 24 |
+| electrical engineer | 37 | 27 | -27% | 9 |
+| commercial account executive | 62 | 49 | -21% | 16 |
+| solution architect | 35 | 28 | -20% | 9 |
+| business development representative | 109 | 90 | -17% | 44 |
+
+Sales development and business development representatives are the entry-level prospecting roles on a sales team, and both fell across more than 40 companies each. Half a year is short, and a title family is a rough grouping, so read these as what this watchlist did, not as the job market.
 
 **The title mix barely moved.** Month by month, titles naming AI or ML stayed near 6% of new postings (drifting from 6.3% to 5.5%), senior, staff, principal and lead titles stayed between 27% and 31%, entry-level titles went from 5% to about 7%, engineering titles held near 23%, and locations saying "remote" held near 22%. These are keyword matches on titles, not a real classification, and six months is a short window.
 
