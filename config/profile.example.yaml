@@ -1,0 +1,55 @@
+# Example candidate profile for the lead scorer (aggregator/ats_scoring.py).
+# This describes an invented junior backend engineer, not a real person.
+# Copy to config/profile.yaml (gitignored) and edit; the scorer prefers that file.
+candidate:
+  label: Example junior backend engineer
+  years_experience: 1
+  has_degree: true
+
+# Skills matched against the posting text. Short or generic terms are matched on
+# word boundaries, so "go" will not fire inside "good".
+skills:
+  - python
+  - postgresql
+  - sql
+  - linux
+  - git
+  - docker
+  - rest api
+  - flask
+  - fastapi
+  - pytest
+  - bash
+  - ci/cd
+  - aws
+
+# Every key is optional; omitted keys fall back to the defaults in ats_scoring.py.
+scoring:
+  title_match_points: 30
+  # Multiplies title points by the keyword group that matched in config/filters.yaml.
+  title_group_weights:
+    data_engineering: 1.0
+    quality_assurance: 0.8
+    solutions: 0.6
+    support: 0.5
+  skills_max_points: 40
+  skills_target_matches: 5        # this many distinct skills earns the full skills points
+  skills_no_description_points: 15
+  experience_max_points: 30
+  experience_unknown_points: 20   # posting states no years requirement
+  experience_slack_years: 1       # asking this far above the candidate costs nothing
+  experience_penalty_per_year: 10
+  aggregator_sources: [remotive, jobgether]
+  aggregator_multiplier: 0.8
+  # Posting age (hours) to multiplier. null means no upper bound.
+  freshness_buckets:
+    - {max_age_hours: 4, multiplier: 1.5}
+    - {max_age_hours: 12, multiplier: 1.3}
+    - {max_age_hours: 24, multiplier: 1.15}
+    - {max_age_hours: 72, multiplier: 1.0}
+    - {max_age_hours: 168, multiplier: 0.85}
+    - {max_age_hours: null, multiplier: 0.7}
+  freshness_unknown_multiplier: 0.85
+  # lead_quality (fit x freshness x source confidence) floor for each tier.
+  tier_floors: {1: 80, 2: 50, 3: 30}
+  min_fit_for_tier: 20

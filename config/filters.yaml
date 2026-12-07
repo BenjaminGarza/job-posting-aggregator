@@ -1,0 +1,267 @@
+# First-pass title, level and location filters read by ats_filters.classify_job.
+# Edit freely to match the roles and markets you want to track.
+match_keywords:
+  support:
+  - support engineer
+  - technical support
+  - customer support engineer
+  - developer support
+  - product support
+  - support specialist
+  - customer support
+  - customer engineer
+  - success engineer
+  solutions:
+  - junior solutions engineer
+  - junior solution engineer
+  - associate solutions engineer
+  - associate solution engineer
+  - solutions engineer
+  - solution engineer
+  - technical solutions engineer
+  - technical solution engineer
+  - solutions consultant
+  - technical solutions consultant
+  - implementation engineer
+  - implementation specialist
+  - technical implementation specialist
+  - customer implementation engineer
+  - customer implementation specialist
+  - technical success
+  - customer success engineer
+  - customer solutions
+  - customer engineer
+  - onboarding engineer
+  - technical onboarding specialist
+  - integration engineer
+  - professional services engineer
+  - services engineer
+  - field engineer
+  - forms developer
+  - form developer
+  - workflow builder
+  - workflow specialist
+  developer_relations:
+  - developer advocate
+  - developer relations
+  - developer experience
+  - community engineer
+  - developer educator
+  - developer success
+  technical_account:
+  - technical account manager
+  - customer success manager
+  quality_assurance:
+  - qa engineer
+  - software qa
+  - quality assurance
+  - quality engineer
+  - test engineer
+  - software tester
+  data_engineering:
+  - data engineer
+  it_support:
+  - help desk
+  - helpdesk
+  - service desk
+  - desktop support
+  - desktop technician
+  - deskside
+  - end user support
+  - it support
+  - tech support
+  - technical support specialist
+  - technical support engineer
+  - support analyst
+  - support technician
+  - field support
+  - application support
+  - systems support analyst
+  - noc technician
+  - noc analyst
+  - noc engineer
+  - noc specialist
+  - network operations center
+  - network operations technician
+  - network support technician
+  - network support specialist
+  - network technician
+  - network support
+  - network operations
+  - noc
+  - it technician
+  - support operations
+  - technical operations
+  - service delivery coordinator
+  - dispatch coordinator
+  - field service technician
+  software_engineering:
+  - software developer
+  - software engineer
+  - java developer
+  - application developer
+  - associate developer
+  - junior developer
+  - full stack developer
+  - fullstack developer
+  - front end developer
+  - frontend developer
+  - back end developer
+  - backend developer
+  - web developer
+  - python developer
+  - node developer
+  - react developer
+  - junior software engineer
+  - associate software engineer
+  - entry level developer
+  - entry level software engineer
+filters:
+  location_must_include:
+  - remote
+  - usa
+  - nationwide
+  - u.s.
+  - u.s.a.
+  - united states
+  - us
+  - namer
+  - americas
+  - amer
+  - north america
+  - mountain
+  - pacific
+  - az
+  - arizona
+  - new york
+  - san francisco
+  - austin
+  - denver
+  - boulder
+  - seattle
+  - chicago
+  - boston
+  - minneapolis
+  - saint paul
+  - st. paul
+  - pittsburgh
+  - madison
+  - raleigh
+  - durham
+  - portland
+  - oregon
+  - providence
+  - rhode island
+  - vancouver
+  - victoria
+  - ottawa
+  - toronto
+  - waterloo
+  - manchester
+  - edinburgh
+  - glasgow
+  - dublin
+  - cork
+  - los angeles
+  - atlanta
+  - nashville
+  - tennessee
+  location_generic_include:
+  - remote
+  - hybrid
+  - distributed
+  - in-office
+  - office
+  - flexible
+  location_must_exclude:
+  - emea
+  - apac
+  - india
+  - london
+  - netherlands
+  - amsterdam
+  - saudi arabia
+  - uae
+  - united arab emirates
+  - germany
+  - france
+  - poland
+  - china
+  - austria
+  - singapore
+  - europe
+  - berlin
+  - australia
+  - colombia
+  - latam
+  - brazil
+  - mexico
+  - tokyo
+  - japan
+  - korea
+  - seoul
+  - israel
+  - thailand
+  - bengaluru
+  - hyderabad
+  - karachi
+  - pakistan
+  - philippines
+  - manila
+  - cebu
+  - makati
+  - quezon
+  - muntinlupa
+  - muntinglupa
+  - taguig
+  - visayas
+  - calabarzon
+  location_notes: Approved target markets pass first-pass location filtering and then go to an eligibility review for work
+    authorization verification. Generic values like Remote or Hybrid are not proof of eligibility when paired with a non-approved
+    country or city; they only pass when the whole location is non-geographic. Broad target regions such as North America
+    are allowed unless the title has a non-target region or language hint.
+  level_exclude:
+  - senior
+  - sr
+  - lead
+  - staff
+  - principal
+  - director
+  - head of
+  - vp
+  level_notes: Exclude Senior, Lead, Staff, Principal, Director, VP, Head Of. Targets entry-to-mid level roles. Do not exclude
+    'manager' since Technical Account Manager and Customer Success Manager are individual contributor roles.
+  title_geo_exclude:
+  - emea
+  - apac
+  - anz
+  - latam
+  - latin america
+  - europe
+  - mexico
+  - nordics
+  - benelux
+  - dach
+  - east china
+  - south china
+  - lisbon
+  - mandarin
+  - cantonese
+  - japanese speaking
+  - french speaking
+  - german speaking
+  - portuguese speaking
+  - spanish speaking
+  - thai speaking
+  title_geo_notes: Title region/language hints are hard excludes. This catches broad or contradictory ATS locations such as
+    a Europe role listed under North America/Remote.
+  description_review_flags:
+  - security clearance required
+  - active clearance
+  - ts/sci
+  - 5+ years required
+  - 5+ years of experience
+  - 7+ years
+  - 10+ years
+  description_review_notes: Soft flags for ATS poller review, not automatic skips. Description requirements vary in strictness,
+    so flagged jobs should appear as REVIEW with the matching phrase.

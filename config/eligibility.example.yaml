@@ -1,0 +1,509 @@
+# Example eligibility and scoring config. Copy to config/eligibility.yaml and edit
+# to describe your own skills, home region, spoken languages and pay floors.
+# aggregator/eligibility.py loads config/eligibility.yaml when present, else this file.
+#
+# eligibility_gate.spoken_languages: languages with no effect on classification.
+# eligibility_gate.partial_languages: languages that flag a role for review instead of filtering.
+# Any other language named as a requirement filters the role.
+tools:
+- zendesk
+- salesforce
+- jira
+- postman
+- docker
+- git
+- jenkins
+- microsoft 365
+- excel
+- github actions
+languages:
+- python
+- typescript
+- javascript
+- java
+- sql
+- html
+- css
+frameworks:
+- react
+- node.js
+- rest api
+- json
+- yaml
+- ci/cd pipeline
+domain_bridges:
+  saas:
+    weight: 3
+    terms:
+    - saas
+    - saas platform
+    - web app
+    - multi-tenant
+  csm:
+    weight: 6
+    terms:
+    - customer success
+    - account management
+    - customer onboarding
+    - adoption
+    - renewal
+    - retention
+  networking:
+    weight: 10
+    terms:
+    - networking
+    - telecom
+    - router
+    - wan
+    - lan
+    - failover
+  healthcare:
+    weight: 10
+    terms:
+    - healthcare
+    - clinical
+    - ehr
+    - emr
+    - patient
+    - hipaa
+experience_years_patterns:
+- pattern: (?:0|1)\s*(?:[-+]|to)\s*(?:1|2)\s*(?:years?|yrs?)
+  score: 15
+- pattern: (?:1|2)\s*(?:[-+]|to)\s*(?:2|3)\s*(?:years?|yrs?)
+  score: 12
+- pattern: (?:2|3)\s*(?:[-+]|to)\s*(?:3|4|5)\s*(?:years?|yrs?)
+  score: 5
+- pattern: (?:3|4)\s*(?:[-+]|to)\s*(?:4|5|6)\s*(?:years?|yrs?)
+  score: 2
+- pattern: \b[01]\+?\s*(?:years?|yrs?)
+  score: 15
+- pattern: \b2\+?\s*(?:years?|yrs?)
+  score: 12
+- pattern: \b3\+?\s*(?:years?|yrs?)
+  score: 5
+- pattern: \b4\+?\s*(?:years?|yrs?)
+  score: 2
+- pattern: (?:5|6|7|8|9|10)\+?\s*(?:years?|yrs?)
+  score: 0
+degree_gate_phrases:
+  hard_require:
+  - bachelor's degree required
+  - bachelor's degree is required
+  - bs degree required
+  - requires a bachelor
+  - must have a bachelor
+  - minimum of a bachelor
+  equivalency_ok:
+  - or equivalent experience
+  - or equivalent work experience
+  - or equivalent combination
+  - degree or equivalent
+  - degree preferred
+  - degree not required
+eligibility_gate:
+  comp_review_floor: 100000
+  comp_filter_floor: 150000
+  comp_high_filter_ceiling: 250000
+  relocation_comp_filter_floor: 60000
+  local_comp_filter_floor: 31200
+  remote_contract_hourly_filter_floor: 15
+  experience_review_years: 3
+  experience_filter_years: 5
+  spoken_languages:
+  - english
+  partial_languages: []
+  home_state: colorado
+  home_region_terms:
+  - colorado
+  - denver
+  - boulder
+  - aurora
+  - lakewood
+  - fort collins
+  - colorado springs
+  home_compatible_states:
+  - colorado
+  - new mexico
+  home_compatible_state_abbreviations:
+  - co
+  - nm
+  non_us_location_terms:
+  - malaysia
+  - singapore
+  - mexico city
+  - london
+  - berlin
+  - amsterdam
+  - sydney
+  - bengaluru
+  - hyderabad
+  - tokyo
+  - seoul
+  - india
+  - netherlands
+  - germany
+  - france
+  - mexico
+  - australia
+  - apac
+  - emea
+  - latam
+  - philippines
+  - manila
+  - poland
+  - warsaw
+  - brazil
+  - romania
+  - bucharest
+  - ukraine
+  - portugal
+  - lisbon
+  - egypt
+  - vietnam
+  - pakistan
+  - argentina
+  - colombia
+  - south africa
+  - israel
+  - china
+  - indonesia
+  approved_international_location_terms:
+  - vancouver
+  - victoria
+  - ottawa
+  - toronto
+  - waterloo
+  - british columbia
+  - ontario
+  - canada
+  - manchester
+  - edinburgh
+  - glasgow
+  - united kingdom
+  - uk
+  - dublin
+  - cork
+  - ireland
+  country_restriction_countries:
+  - malaysia
+  - singapore
+  - india
+  - netherlands
+  - germany
+  - france
+  - mexico
+  - australia
+  - canada
+  - united kingdom
+  - uk
+  - ireland
+  non_us_description_context_markers:
+  - based in
+  - located in
+  - role is in
+  - role based
+  - hybrid in
+  - onsite in
+  - on-site in
+  - office in
+  - available location
+  - available locations
+  - 'locations:'
+  - work from
+  - relocate to
+  - must be located
+  - must be based
+  state_residency_review_states:
+  - alabama
+  - alaska
+  - arkansas
+  - california
+  - connecticut
+  - delaware
+  - florida
+  - georgia
+  - hawaii
+  - idaho
+  - illinois
+  - indiana
+  - iowa
+  - kansas
+  - kentucky
+  - louisiana
+  - maine
+  - maryland
+  - massachusetts
+  - michigan
+  - minnesota
+  - mississippi
+  - missouri
+  - montana
+  - nebraska
+  - nevada
+  - new hampshire
+  - new jersey
+  - new mexico
+  - new york
+  - north carolina
+  - north dakota
+  - ohio
+  - oklahoma
+  - oregon
+  - pennsylvania
+  - rhode island
+  - south carolina
+  - south dakota
+  - tennessee
+  - texas
+  - utah
+  - vermont
+  - virginia
+  - washington
+  - west virginia
+  - wisconsin
+  - wyoming
+  title_allow_patterns:
+  - \bcustomer success manager\b
+  - \btechnical account manager\b
+  - \btechnical success manager\b
+  - \baccount manager\b
+  - \bimplementation manager\b
+  - \bcustomer success mgr\b
+  - \btechnical account mgr\b
+  - \baccount mgr\b
+  - \bimplementation mgr\b
+  title_filter_patterns:
+  - \bsenior\b
+  - \bsr\.?\b
+  - \blead\b
+  - \bdistinguished\b
+  - \bprincipal\b
+  - \bstaff\s+(?:\w+\s+){0,2}(?:engineer|architect|scientist|developer|programmer)\b
+  - \b(?:senior\s+)?director\b
+  - \b(?:svp|vp|vice\s+president)\b
+  - \bhead\s+of\b
+  - \bchief\b
+  - \bfellow\b
+  - \b(?:senior\s+|lead\s+)?architect\b(?!.*\b(?:solutions?|implementation)\b)
+  - \bsolutions? architect\b
+  - \bsolution architect\b
+  - \bimplementation architect\b
+  - \bsales engineer\b
+  - \bpre-sales engineer\b
+  - \bdeveloper advocate\b
+  - \bdeveloper relations\b
+  - \bdevrel\b
+  - \bcommunity engineer\b
+  - \bdeveloper educator\b
+  - \bengineering\s+manager\b
+  - \bmanager,\s*engineering\b
+  - \bmanager\s+of\s+engineering\b
+  - \bmanager,\s*.*\barchitects?\b
+  - \bmanager\s+of\s+.*\barchitecture\b
+  title_non_target_patterns:
+  - \bpeople operations?\b
+  - \bhr\b
+  - \bhuman resources?\b
+  - \btalent acquisition\b
+  - \brecruit(?:er|ing)\b
+  - \bproduct manager\b
+  - \bprogram manager\b
+  - \bproject manager\b
+  - \baccount executive\b
+  - \baccount development\b
+  - \bsales development\b
+  - \bbusiness development\b
+  - \bforward deployed engineer\b
+  - \bdeployed engineer\b
+  - \bintern(?:ship)?\b
+  - \bmanager,\s*
+  - \bmanager\s+of\s+
+  - \bcustomer support manager\b
+  - \btechnical support manager\b
+  - \bproduct support manager\b
+  - \bpeer support\b
+  - \bpatient support\b
+  - \brn\b
+  - \bregistered nurse\b
+  - \bnurs(?:e|es|ing)\b
+  - \blpn\b
+  - \bcna\b
+  - \bbehavioral health technician\b
+  - \bpatient care\b
+  - \bpharmacy technician\b
+  - \bpharmacist\b
+  - \bphysician\b
+  - \btherapist\b
+  - \bmedical assistant\b
+  - \bphlebotomist\b
+  - \bcaregiver\b
+  - \b(?:healthcare|health care|recovery|pathology) support specialist\b
+  title_review_patterns:
+  - \bsenior\b
+  - \bsr\.?\b
+  - \blead\b
+  title_broad_technical_review_patterns:
+  - \bsoftware engineer\b
+  - \bsoftware developer\b
+  - \bapplication developer\b
+  - \bfull[-\s]?stack\b
+  - \bback[-\s]?end\b.{0,40}\b(?:engineer|developer)\b
+  - \bfront[-\s]?end\b.{0,40}\b(?:engineer|developer)\b
+  - \bdevsecops\b.{0,40}\b(?:engineer|developer|sme)\b
+  - \bdeveloper\b(?!\s+support)
+  - \bprogrammer\b
+  - \bsupport engineer\b
+  - \btechnical support engineer\b
+  - \bsystems? engineer\b
+  - \bsite reliability engineer\b
+  - \bsre\b
+  - \bqa engineer\b
+  - \bdata engineer\b
+  - \bdevops engineer\b
+  - \bplatform engineer\b
+  - \bnetwork engineer\b
+  - \bcloud engineer\b
+  devrel_review_title_patterns:
+  - \bdeveloper advocate\b
+  - \bdeveloper relations\b
+  - \bdevrel\b
+  - \bcommunity engineer\b
+  - \bdeveloper educator\b
+  structural_filter_rules:
+  - name: devrel public portfolio requirement
+    flag: devrel_public_portfolio_required
+    title_patterns:
+    - \bdeveloper advocate\b
+    - \bdeveloper relations\b
+    - \bdevrel\b
+    - \bcommunity engineer\b
+    - \bdeveloper educator\b
+    body_patterns:
+    - \bestablished presence\b
+    - \bstrong presence\b.{0,80}\bdeveloper community\b
+    - \bpublic side\b
+    - \bportfolio\b.{0,80}\bcontent\b
+    - \bblog posts?\b
+    - \btalks?\b
+    - \bvideos?\b
+    - \bsample apps?\b
+    - \bworkshops?\b
+    - \blivestreams?\b
+    - \bpodcasts?\b
+    - \bopen source contributions?\b
+    - \b(?:x|twitter|linkedin|reddit|discord)\b
+    min_body_hits: 1
+  - name: commercial sales engineering motion
+    flag: sales_engineer_commercial_motion
+    title_patterns:
+    - \bsales engineer\b
+    body_patterns:
+    - \bsales quotas?\b
+    - \bsales targets?\b
+    - \bsales pipeline\b
+    - \bgenerate leads?\b
+    - \bproposals?\b
+    - \bcold calls?\b
+    - \baccount development\b
+    min_body_hits: 2
+  - name: commercial TAM account ownership
+    flag: commercial_account_ownership
+    title_patterns:
+    - \btechnical account manager\b
+    body_patterns:
+    - \bote\b
+    - \bcommission\b
+    - \bsales targets?\b
+    - \barr\b
+    - \bexpansion\b
+    - \bcross-sell\b
+    - \bsenior technical buyers?\b
+    - \bvp engineering\b
+    - \bcto\b
+    - \baccount strateg(?:y|ies)\b
+    min_body_hits: 2
+  pre_sales_signals:
+  - \bote\b
+  - \bquota\b
+  - \bpre-sales\b
+  - \bprospecting\b
+  pre_sales_title_patterns:
+  - \bpre-sales engineer\b
+  - \bsales engineer\b
+  - \bsolutions? engineer\b
+  - \bfield solutions? engineer\b
+  - \bdeployed engineer\b
+  - \bforward deployed engineer\b
+  pre_sales_body_patterns:
+  - \bote\b
+  - \bquotas?\b
+  - \bpre-sales\b
+  - \bpresales\b
+  - \bprospecting\b
+  - \brfp\b
+  - \btechnical evaluation\b
+  - \btechnical win\b
+  - \bpocs?\b
+  - \bcustomer sites?\b
+  - \b40%\s*travel\b
+  executive_scope_phrases:
+  - technical founders
+  - research scientists
+  - executive leadership
+  - senior leadership
+  - c-suite
+  - board-level
+stepping_stone:
+  salary_boost_floor: 60000
+  salary_boost_ceiling: 75000
+  salary_stretch_ceiling: 85000
+  target_title_patterns:
+  - \bjunior solutions? engineer\b
+  - \bjr\.?\s+solutions? engineer\b
+  - \bassociate solutions? engineer\b
+  - \btechnical solutions? engineer\b
+  - \bsolutions? consultant\b
+  - \bimplementation engineer\b
+  - \bimplementation specialist\b
+  - \btechnical implementation specialist\b
+  - \bcustomer implementation\b
+  - \bcustomer engineer\b
+  - \bapplication support\b
+  - \bdesktop support\b
+  - \bhelp desk\b
+  - \bhelpdesk\b
+  - \bit support\b
+  - \btechnical support (?:analyst|specialist|engineer)\b
+  - \bqa analyst\b
+  - \bservice desk\b
+  - \bsupport analyst\b
+  - \bsupport engineer\b
+  - \bsupport specialist\b
+  - \bjunior\s+(?:software\s+)?(?:engineer|developer)\b
+  - \bjr\.?\s+(?:software\s+)?(?:engineer|developer)\b
+  - \bassociate\s+(?:software\s+)?(?:engineer|developer)\b
+  - \bentry[-\s]?level\s+(?:software\s+)?(?:engineer|developer)\b
+  - \bnew\s+grad(?:uate)?\s+(?:software\s+)?(?:engineer|developer)\b
+  - \b(?:software\s+)?(?:engineer|developer)\s+[i1]\b
+  - \btechnical account manager\b
+  - \bcustomer success manager\b
+  - \baccount manager\b
+  - \bimplementation manager\b
+  context_keywords:
+  - escalation
+  - ticket triage
+  - troubleshooting
+  - crm
+  - saas
+  - sql
+  - active directory
+  - zendesk
+  - servicenow
+  - jira service management
+  - api
+  - database
+  - testing
+  - deployment
+  - version control
+  - pull request
+  - code review

@@ -1,0 +1,325 @@
+{
+ "items": [
+  {
+   "SearchId": 1,
+   "Keyword": "support",
+   "CorrectedKeyword": null,
+   "UseExactKeywordFlag": false,
+   "SuggestedKeyword": null,
+   "ExecuteSpellCheckFlag": true,
+   "Location": null,
+   "LocationId": null,
+   "Radius": 0,
+   "RadiusUnit": "MI",
+   "SelectedTitlesFacet": null,
+   "SelectedCategoriesFacet": null,
+   "SelectedPostingDatesFacet": null,
+   "SelectedLocationsFacet": null,
+   "LastSelectedFacet": null,
+   "Facets": "LOCATIONS;WORK_LOCATIONS;TITLES",
+   "Offset": 0,
+   "Limit": 3,
+   "SortBy": "POSTING_DATES_DESC",
+   "TotalJobsCount": 160,
+   "Latitude": null,
+   "Longitude": null,
+   "SiteNumber": "CX",
+   "JobFamilyId": null,
+   "PostingStartDate": null,
+   "PostingEndDate": null,
+   "SelectedWorkLocationsFacet": null,
+   "RequisitionId": null,
+   "CandidateNumber": null,
+   "WorkLocationZipCode": null,
+   "WorkLocationCountryCode": null,
+   "SelectedFlexFieldsFacets": null,
+   "OrganizationId": null,
+   "SelectedOrganizationsFacet": null,
+   "UserTargetFacetName": null,
+   "UserTargetFacetInputTerm": null,
+   "HotJobFlag": null,
+   "WorkplaceType": null,
+   "SelectedWorkplaceTypesFacet": null,
+   "BotQRShortCode": null,
+   "requisitionList": [
+    {
+     "Id": "12053",
+     "Title": "Assistant Project Manager",
+     "PostedDate": "2026-12-05",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "US",
+     "GeographyId": 300000002495501,
+     "HotJobFlag": false,
+     "WorkplaceTypeCode": "ORA_ON_SITE",
+     "JobFamily": null,
+     "JobFunction": null,
+     "WorkerType": null,
+     "ContractType": null,
+     "ManagerLevel": null,
+     "JobSchedule": null,
+     "JobShift": null,
+     "JobType": null,
+     "StudyLevel": null,
+     "DomesticTravelRequired": null,
+     "InternationalTravelRequired": null,
+     "WorkDurationYears": null,
+     "WorkDurationMonths": null,
+     "WorkHours": null,
+     "WorkDays": null,
+     "LegalEmployer": null,
+     "BusinessUnit": null,
+     "Department": null,
+     "Organization": null,
+     "BusinessUnitId": 300000641072585,
+     "LegalEmployerId": 300000002471836,
+     "OrganizationId": 300000641072585,
+     "MediaThumbURL": null,
+     "ShortDescriptionStr": "",
+     "PrimaryLocation": "Glendale, AZ, United States",
+     "Distance": 1796428800000.0,
+     "TrendingFlag": false,
+     "BeFirstToApplyFlag": false,
+     "Relevancy": 9.719900131225586,
+     "WorkplaceType": "On-site",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null,
+     "secondaryLocations": []
+    },
+    {
+     "Id": "12050",
+     "Title": "Office Coordinator - Irving, TX",
+     "PostedDate": "2026-12-04",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "US",
+     "GeographyId": 300000002503250,
+     "HotJobFlag": false,
+     "WorkplaceTypeCode": "ORA_ON_SITE",
+     "JobFamily": null,
+     "JobFunction": null,
+     "WorkerType": null,
+     "ContractType": null,
+     "ManagerLevel": null,
+     "JobSchedule": null,
+     "JobShift": null,
+     "JobType": null,
+     "StudyLevel": null,
+     "DomesticTravelRequired": null,
+     "InternationalTravelRequired": null,
+     "WorkDurationYears": null,
+     "WorkDurationMonths": null,
+     "WorkHours": null,
+     "WorkDays": null,
+     "LegalEmployer": null,
+     "BusinessUnit": null,
+     "Department": null,
+     "Organization": null,
+     "BusinessUnitId": 300000002469202,
+     "LegalEmployerId": 300000002471886,
+     "OrganizationId": 300000002469202,
+     "MediaThumbURL": null,
+     "ShortDescriptionStr": "Office Coordinator",
+     "PrimaryLocation": "Irving, TX, United States",
+     "Distance": 1796342400000.0,
+     "TrendingFlag": false,
+     "BeFirstToApplyFlag": false,
+     "Relevancy": 9.831474304199219,
+     "WorkplaceType": "On-site",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null,
+     "secondaryLocations": []
+    },
+    {
+     "Id": "12051",
+     "Title": "Office Coordinator - Tempe, AZ",
+     "PostedDate": "2026-12-04",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "US",
+     "GeographyId": 300000002519603,
+     "HotJobFlag": false,
+     "WorkplaceTypeCode": "ORA_ON_SITE",
+     "JobFamily": null,
+     "JobFunction": null,
+     "WorkerType": null,
+     "ContractType": null,
+     "ManagerLevel": null,
+     "JobSchedule": null,
+     "JobShift": null,
+     "JobType": null,
+     "StudyLevel": null,
+     "DomesticTravelRequired": null,
+     "InternationalTravelRequired": null,
+     "WorkDurationYears": null,
+     "WorkDurationMonths": null,
+     "WorkHours": null,
+     "WorkDays": null,
+     "LegalEmployer": null,
+     "BusinessUnit": null,
+     "Department": null,
+     "Organization": null,
+     "BusinessUnitId": 300000002469188,
+     "LegalEmployerId": 300000002471886,
+     "OrganizationId": 300000002469188,
+     "MediaThumbURL": null,
+     "ShortDescriptionStr": "Office Coordinator",
+     "PrimaryLocation": "Phoenix, AZ, United States",
+     "Distance": 1796342400000.0,
+     "TrendingFlag": false,
+     "BeFirstToApplyFlag": false,
+     "Relevancy": 9.831474304199219,
+     "WorkplaceType": "On-site",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null,
+     "secondaryLocations": []
+    }
+   ],
+   "categoriesFacet": [],
+   "locationsFacet": [
+    {
+     "Id": 300000000361862,
+     "Name": "United States",
+     "TotalCount": 160
+    },
+    {
+     "Id": 300000002477121,
+     "Name": "AZ, United States",
+     "TotalCount": 83
+    },
+    {
+     "Id": 300000002477162,
+     "Name": "TX, United States",
+     "TotalCount": 35
+    },
+    {
+     "Id": 300000002519603,
+     "Name": "Phoenix, AZ, United States",
+     "TotalCount": 34
+    },
+    {
+     "Id": 300000002509769,
+     "Name": "Tempe, AZ, United States",
+     "TotalCount": 19
+    },
+    {
+     "Id": 300000002477152,
+     "Name": "NC, United States",
+     "TotalCount": 17
+    },
+    {
+     "Id": 300000002497676,
+     "Name": "Charlotte, NC, United States",
+     "TotalCount": 17
+    },
+    {
+     "Id": 300000002477122,
+     "Name": "AR, United States",
+     "TotalCount": 10
+    },
+    {
+     "Id": 300000002504143,
+     "Name": "Lockhart, TX, United States",
+     "TotalCount": 10
+    },
+    {
+     "Id": 300000002477159,
+     "Name": "SC, United States",
+     "TotalCount": 9
+    }
+   ],
+   "postingDatesFacet": [],
+   "titlesFacet": [
+    {
+     "Id": "ADMIN",
+     "Name": "Administrative",
+     "TotalCount": 150
+    },
+    {
+     "Id": "SUNDT_CRAFT",
+     "Name": "Craft",
+     "TotalCount": 10
+    }
+   ],
+   "workLocationsFacet": [
+    {
+     "Id": 300000006817900,
+     "Name": "Arizona Phoenix/Tempe",
+     "TotalCount": 49
+    },
+    {
+     "Id": 300000262984447,
+     "Name": "North Carolina - Charlotte",
+     "TotalCount": 11
+    },
+    {
+     "Id": 300000730256802,
+     "Name": "Texas Lockhart",
+     "TotalCount": 10
+    },
+    {
+     "Id": 300000200685680,
+     "Name": "Arizona Patagonia",
+     "TotalCount": 9
+    },
+    {
+     "Id": 300000022387234,
+     "Name": "Texas Irving",
+     "TotalCount": 7
+    },
+    {
+     "Id": 300000745768340,
+     "Name": "Texas Burlington",
+     "TotalCount": 5
+    },
+    {
+     "Id": 300000002471742,
+     "Name": "Arizona Tucson",
+     "TotalCount": 4
+    },
+    {
+     "Id": 300000395498414,
+     "Name": "Tampa, FL",
+     "TotalCount": 4
+    },
+    {
+     "Id": 300000203472008,
+     "Name": "Texas Austin",
+     "TotalCount": 3
+    },
+    {
+     "Id": 300000277354390,
+     "Name": "Utah Salt Lake City",
+     "TotalCount": 3
+    }
+   ],
+   "flexFieldsFacet": [],
+   "organizationsFacet": [],
+   "workplaceTypesFacet": []
+  }
+ ],
+ "count": 1,
+ "hasMore": false,
+ "limit": 200,
+ "offset": 0,
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://eewl.fa.us6.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions",
+   "name": "recruitingCEJobRequisitions",
+   "kind": "collection"
+  },
+  {
+   "rel": "action",
+   "href": "https://eewl.fa.us6.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionsLocationCoordinates",
+   "name": "getRequisitionsLocationCoordinates",
+   "kind": "other"
+  },
+  {
+   "rel": "action",
+   "href": "https://eewl.fa.us6.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionDetailsForMap",
+   "name": "getRequisitionDetailsForMap",
+   "kind": "other"
+  }
+ ]
+}
