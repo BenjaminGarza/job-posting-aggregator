@@ -30,6 +30,7 @@ config/sources.yaml ──> ats_discovery ──> runtime/ats_endpoints.json
                                v
             ats_filters ──> eligibility ──> ats_scoring ──> ats_leads
                                                               │
+         store.py (Postgres or JSON postings) <── ats_poller    │
          posting_presence (closed postings) <─────────────────┤
          source_health (silent zero-posting sources) <────────┤
                                                               v
@@ -63,6 +64,10 @@ python aggregator/ats_poller.py --show-leads
 `--company <text>` (repeatable) restricts a run to matching employers, and `--limit N` caps discovery for a quick check. Set `AGGREGATOR_USER_AGENT` to identify your client. USAJobs needs `USAJOBS_API_KEY` and `USAJOBS_USER_AGENT` (a free key from developer.usajobs.gov).
 
 To use your own profile and eligibility rules, copy `config/profile.example.yaml` to `config/profile.yaml` and `config/eligibility.example.yaml` to `config/eligibility.yaml`. Both copies are gitignored.
+
+### Storage
+
+Every poll also records postings in a store (`aggregator/store.py`): one row per posting with `first_seen`, `last_seen` and `closed_at`. With `DATABASE_URL` set it writes to Postgres (`docker compose up -d`, schema in `sql/schema.sql`); without it, it writes `runtime/postings.json` with the same rules. A posting missing from a full board is closed, a posting missing from a keyword-scoped slice never is, and a posting that returns is reopened. A store failure is logged and counted as `store_errors` in the run summary, and the JSON state path keeps going. Set `TEST_DATABASE_URL` to run the store tests against Postgres too.
 
 ### Sample run
 

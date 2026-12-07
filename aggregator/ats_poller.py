@@ -43,6 +43,7 @@ from ats_leads import (
     update_scores,
 )
 from ats_scoring import score_job
+from store import open_store
 
 logger = logging.getLogger("ats_poller")
 
@@ -594,6 +595,9 @@ def run(args: argparse.Namespace) -> int:
     new_jobs = 0
     errors = 0
     removed_jobs = 0
+    store_errors = 0
+    stored_inserted = 0
+    stored_closed = 0
     skipped_cooldown = 0
     skipped_needs_review = 0
     skipped_min_interval = 0
@@ -674,6 +678,14 @@ def run(args: argparse.Namespace) -> int:
         pollable.extend(chosen)
     if args.limit is not None:
         pollable = pollable[: args.limit]
+
+    # A store that cannot open is reported as an error and the run continues on JSON state.
+    try:
+        store = open_store()
+    except Exception as exc:
+        store = None
+        store_errors += 1
+        log(f"ERROR store unavailable, postings not recorded this run: {exc!r}")
 
     attempts: dict[str, list[bool]] = {}
     for endpoint in pollable:
@@ -779,8 +791,33 @@ def run(args: argparse.Namespace) -> int:
             removed_jobs += mark_removed_for_company(
                 state, company, current_keys, run_at
             )
+        if store is not None:
+            try:
+                seen_at = datetime.fromisoformat(run_at)
+                store_jobs = [j for j in jobs if j.id]
+                # Aggregators mix employers, so closing is by ATS key set, not by company.
+                result = store.sync_source(
+                    company, ats_name, store_jobs, seen_at,
+                    partial_board=partial_board or endpoint_is_aggregator,
+                )
+                stored_inserted += result.inserted
+                stored_closed += result.closed
+                if endpoint_is_aggregator and not partial_board:
+                    stored_closed += store.close_missing_by_ats(
+                        ats_name, current_keys, seen_at
+                    )
+            except Exception as exc:
+                store_errors += 1
+                log(f"ERROR store sync failed for {company}: {exc!r}")
         if args.delay_seconds:
             time.sleep(args.delay_seconds)
+
+    if store is not None:
+        try:
+            store.close()
+        except Exception as exc:
+            store_errors += 1
+            log(f"ERROR store close failed: {exc!r}")
 
     # Lead lifecycle: rescore (freshness decays), expire, age out, archive.
     scores_updated = update_scores(leads_data)
@@ -858,6 +895,9 @@ def run(args: argparse.Namespace) -> int:
         "new_jobs": new_jobs,
         "removed_jobs": removed_jobs,
         "errors": errors,
+        "store_errors": store_errors,
+        "stored_inserted": stored_inserted,
+        "stored_closed": stored_closed,
         "skipped_cooldown": skipped_cooldown,
         "skipped_needs_review": skipped_needs_review,
         "skipped_min_interval": skipped_min_interval,
@@ -890,7 +930,8 @@ def run(args: argparse.Namespace) -> int:
     log(
         "run complete: "
         f"checked={checked} fetched_jobs={fetched_jobs} new_jobs={new_jobs} "
-        f"removed={removed_jobs} errors={errors} "
+        f"removed={removed_jobs} errors={errors} store_errors={store_errors} "
+        f"stored_inserted={stored_inserted} stored_closed={stored_closed} "
         f"skipped_cooldown={skipped_cooldown} skipped_needs_review={skipped_needs_review} "
         f"skipped_min_interval={skipped_min_interval} "
         + " ".join(
