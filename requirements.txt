@@ -1,0 +1,5 @@
+certifi>=2024.2.2
+PyYAML>=6.0
+pytest>=8.0
+beautifulsoup4>=4.12
+lxml>=5.0

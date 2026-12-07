@@ -1,0 +1,3 @@
+#!/bin/sh
+# Publish gate: refuse the commit if any file holds personal or out-of-scope content.
+python scripts/check_public.py || exit 1

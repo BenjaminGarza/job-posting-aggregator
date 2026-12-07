@@ -1,0 +1,10 @@
+_reference_do_not_commit/
+output/
+runtime/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.local.env
+.env
+config/eligibility.yaml
+config/profile.yaml
