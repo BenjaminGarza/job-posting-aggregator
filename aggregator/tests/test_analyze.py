@@ -272,3 +272,56 @@ def test_import_state_is_idempotent_and_reopens(conn, tmp_path):
     import_state.import_state(conn, second)
     assert conn.execute("SELECT count(*) FROM postings").fetchone()[0] == 1
     assert conn.execute("SELECT closed_at FROM postings").fetchone()[0] is None
+
+
+def add_trend_dataset(conn):
+    # Dataset runs 2026-01-01 to 2026-04-01: warm-up ends 01-15, final week starts 03-25.
+    add(conn, "S0", "Stay", "Support Engineer", ts(1, 1), last_seen=ts(4, 1))
+    add(conn, "S3", "Stay", "Analyst", ts(1, 2), closed_at=ts(2, 1))              # backlog, closes
+    add(conn, "S1", "Stay", "Senior AI Engineer", ts(2, 2, 12), last_seen=ts(4, 1),
+        posted_at=ts(2, 2, 15))                                                    # Monday
+    add(conn, "S2", "Stay", "Junior Analyst", ts(2, 3), closed_at=ts(2, 20))
+    add(conn, "S4", "Stay", "Developer", ts(3, 1), last_seen=ts(4, 1))
+    # Not in the cohort: first seen after the warm-up, or gone before the final week.
+    add(conn, "L1", "Late", "Developer", ts(2, 1), last_seen=ts(4, 1))
+    add(conn, "G1", "Gone", "Developer", ts(1, 2), last_seen=ts(2, 10))
+
+
+def test_trend_weekly_new_uses_cohort_after_warmup(conn):
+    add_trend_dataset(conn)
+    rows = [(r["week_of"].isoformat(), r["new_postings"], r["companies_posting"])
+            for r in result(conn, "07_trend_weekly_new.sql")]
+    assert rows == [("2026-02-02", 2, 1), ("2026-02-23", 1, 1)]
+
+
+def test_trend_title_mix(conn):
+    add_trend_dataset(conn)
+    feb = {r["month"]: r for r in result(conn, "08_trend_title_mix.sql")}["2026-02"]
+    assert feb["new_postings"] == 2
+    assert feb["ai_title_pct"] == pytest.approx(50.0)
+    assert feb["senior_title_pct"] == pytest.approx(50.0)
+    assert feb["junior_title_pct"] == pytest.approx(50.0)
+
+
+def test_trend_open_postings_and_company_change(conn):
+    add_trend_dataset(conn)
+    stock = [(r["as_of"].isoformat(), r["open_postings"])
+             for r in result(conn, "09_trend_open_postings.sql")]
+    assert stock == [("2026-01-15", 2), ("2026-01-29", 2), ("2026-02-12", 3),
+                     ("2026-02-26", 2), ("2026-03-12", 3)]
+    (change,) = result(conn, "10_trend_company_change.sql")
+    assert (change["companies"], change["grew"], change["shrank"]) == (1, 1, 0)
+    assert (change["open_start"], change["open_end"]) == (2, 3)
+    assert change["change_pct"] == pytest.approx(50.0)
+    assert change["top4_delta"] == 1
+    movers = result(conn, "11_trend_company_movers.sql")
+    assert {(r["company"], r["delta"]) for r in movers} == {("Stay", 1)}
+    assert result(conn, "10_trend_company_change.sql", ["Stay"])[0]["companies"] == 0
+
+
+def test_weekday_lists_all_seven_days(conn):
+    add_trend_dataset(conn)
+    rows = {r["weekday"]: r for r in result(conn, "12_weekday.sql")}
+    assert list(rows) == ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    assert rows["Mon"]["published_pct"] == pytest.approx(100.0)
+    assert rows["Sat"]["published_pct"] == pytest.approx(0.0)

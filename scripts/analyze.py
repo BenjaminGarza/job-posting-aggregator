@@ -43,6 +43,17 @@ ANALYSES = [
      "lag = days from posted_at to first_seen after the first 7 days of the dataset; "
      "age_first_sight = same measure over all postings with a posted_at."),
     ("06_quality_checks.sql", "Timestamp checks", "Counts of odd timestamp orderings."),
+    ("07_trend_weekly_new.sql", "New postings per week (fixed cohort)",
+     "Cohort: companies polled from the first two weeks through the last week. "
+     "The first 14 days are skipped as backlog."),
+    ("08_trend_title_mix.sql", "Title mix of new postings by month (%)",
+     "Same cohort. Keyword matches on the normalized title and location."),
+    ("09_trend_open_postings.sql", "Open postings every 14 days (fixed cohort)",
+     "Full boards only. A posting never seen closing counts until a day after its last sighting."),
+    ("10_trend_company_change.sql", "Change in open postings across the cohort",
+     "Warm-up end versus the start of the final week. top4_delta is the four biggest growers combined."),
+    ("11_trend_company_movers.sql", "Biggest growers and shrinkers", ""),
+    ("12_weekday.sql", "Weekday published and first seen (%)", "US Eastern time."),
 ]
 
 

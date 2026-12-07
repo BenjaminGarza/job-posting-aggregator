@@ -112,6 +112,18 @@ I imported my own poller's history into Postgres: 228,990 postings from 325 comp
 
 **Losing track is its own state.** 18,716 postings were never seen closing, because their source stopped being polled (the board moved or was dropped). The analyses treat them as censored at their last sighting rather than as still open. Before that fix, SmartRecruiters looked like a third of its postings were still up after 90 days; the real figure was under 4%.
 
+### Trends
+
+The watchlist grew during the window, so a raw count of postings over time mostly measures how many boards were being polled. The trend queries (`sql/analysis/07` to `12`) use a fixed cohort instead: the 186 companies polled from the first two weeks through the final week. They skip the first 14 days, when most postings found were the backlog already up on first poll.
+
+**New postings were flat, and open postings crept up.** The cohort posted about 1,800 to 2,000 new roles a week from mid-June to mid-November, with no upward or downward trend. The busiest week was the one before Thanksgiving (2,278), and Thanksgiving week itself fell to 1,245, about a third below normal. The number of open postings on those boards rose 8% over the window, from 15,992 to 17,309.
+
+**Four companies account for all of the growth.** 67 companies ended with more open postings than they started with and 101 ended with fewer. ServiceNow, Cloudflare, Stripe and Anthropic together added 1,393 open postings, more than the cohort's whole net gain of 1,317. The other 182 companies combined ended slightly below where they started.
+
+**The title mix barely moved.** Month by month, titles naming AI or ML stayed near 6% of new postings (drifting from 6.3% to 5.5%), senior, staff, principal and lead titles stayed between 27% and 31%, entry-level titles went from 5% to about 7%, engineering titles held near 23%, and locations saying "remote" held near 22%. These are keyword matches on titles, not a real classification, and six months is a short window.
+
+**Employers publish on weekdays.** 94% of published dates fall Monday through Friday.
+
 ## Tests
 
 `python -m pytest` runs the offline suite. With `TEST_DATABASE_URL` set, the store and analysis tests also run against Postgres, each in a throwaway schema. The suite covers the Workday, Oracle HCM, NEOGOV and USAJobs adapters against saved responses, the poller's budgets, breakers, backoff and parking, eligibility parsing regressions (company-age years vs required years, pay ranges, senior titles), lead lifecycle and scoring, posting presence, source health, and atomic file writes.
