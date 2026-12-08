@@ -53,3 +53,11 @@ scoring:
   # lead_quality (fit x freshness x source confidence) floor for each tier.
   tier_floors: {1: 80, 2: 50, 3: 30}
   min_fit_for_tier: 20
+
+# Read by aggregator/llm_grader.py. The grader prefers config/profile.yaml and
+# config/resume.md when they exist; copy the example files to create them.
+grader:
+  languages: [english]          # languages the candidate can work in; any other required language is a hard no
+  years_shortfall_limit: 2      # required years minus candidate years above this is a hard no
+  home_region: Springfield      # used to decide whether a posting needs relocation
+  relocation_ok: false          # true removes the relocation cap on strong grades

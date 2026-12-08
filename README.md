@@ -11,6 +11,7 @@ It runs against a watchlist of 316 employers across 10 applicant tracking system
 - **Filters and checks eligibility.** Title keyword groups, location rules, required years of experience, posted pay ranges and required languages are all parsed from the description text. A role with "5+ years required" or "must reside in Canada" is filtered with a stated reason, not just ranked low.
 - **Scores leads** against a profile file (`config/profile.example.yaml`): title group, skills overlap, experience fit and freshness decay.
 - **Manages the lead lifecycle.** New, refreshed, expired (the posting disappeared from its board), and stale (older than 21 days, which is a hard maximum age).
+- **Grades leads with an LLM (optional).** A three-stage grader reads each posting, matches it to a resume, and code checks every quote the model gives (see [LLM grading](#llm-grading-optional)).
 - **Monitors health.** Per-endpoint backoff, parking for permanent failures, per-family rate budgets, a circuit breaker on HTTP 429, and alerts when a source quietly drops to zero postings.
 
 ## Architecture
@@ -82,6 +83,24 @@ python scripts/analyze.py
 ```
 
 `scripts/import_state.py runtime/poller_state.json --sources config/sources.yaml` loads a poller's whole JSON history into Postgres. `scripts/analyze.py --exclude-company NAME` (repeatable) leaves a source out of every analysis.
+
+### LLM grading (optional)
+
+`aggregator/llm_grader.py` grades leads against a resume with any OpenAI-compatible chat API (`LLM_API_URL`, `LLM_API_KEY`, `LLM_MODEL`). It runs in three stages:
+
+1. **Extract.** The model reads only the posting and lists its requirements as structured data: kind (years, degree, skill, language, ...), required or preferred, and which ones are core to the job.
+2. **Match.** The model compares the resume to each requirement and must quote the resume as evidence. Code then checks every quote: normalized for case, punctuation and whitespace, it has to appear in the resume as whole words. A quote that is not there turns the match into "not met", so an invented quote can never raise a grade.
+3. **Decide, then judge.** Code grades the clear cases: no US work, a senior title, a required degree or language the profile lacks, too large a years gap, or two core requirements missed is "poor"; every required item met with no gap is "strong". Only the rest go to the model as judge, and code still caps its answer (a missed core requirement caps it at long shot, needed relocation caps it at plausible).
+
+Any malformed model output or API failure becomes grade "error" with the reason, never a guess. A lead whose full description is missing is left ungraded rather than graded from a truncated excerpt.
+
+```
+cp config/resume.example.md config/resume.md      # your resume; gitignored
+python aggregator/llm_grader.py                    # grade the fresh queue
+python aggregator/llm_grader.py --registry --limit 10   # grade any registry lead, fresh or not
+```
+
+A live run over the 16 leads from the demo boards, graded against the invented resume in `config/resume.example.md` with DeepSeek: code decided 9 (postings in Dublin, Vancouver, Korea and Bengaluru, a senior title, a three-year gap, two core misses), the judge decided 6 (2 plausible, 2 long shot, 2 poor), and 1 came back as an error because the model put a degree level on a non-degree requirement. The first version of the extract prompt listed "willingness to learn Rust" as a requirement, which no resume can show, and it sank a lead on its own; the prompt now leaves out attitudes and soft traits.
 
 ### Sample run
 
