@@ -16,26 +16,22 @@ It runs against a watchlist of 316 employers across 10 applicant tracking system
 
 ## Architecture
 
-```
-config/sources.yaml ──> ats_discovery ──> runtime/ats_endpoints.json
-                                              │
-                                              v
-                ┌──────────────────────── ats_poller ─────────────────────────┐
-                │  per-family budgets · 429 breaker · backoff · parking       │
-                │                                                             │
-                │  ats_adapters (Greenhouse, Lever, Ashby, SmartRecruiters,   │
-                │    Remotive, Workday, Oracle HCM, TalentBrew)               │
-                │  ats_adapter_neogov · ats_adapter_usajobs                   │
-                └──────────────┬──────────────────────────────────────────────┘
-                               │ Job records
-                               v
-            ats_filters ──> eligibility ──> ats_scoring ──> ats_leads
-                                                              │
-         store.py (Postgres or JSON postings) <── ats_poller    │
-         posting_presence (closed postings) <─────────────────┤
-         source_health (silent zero-posting sources) <────────┤
-                                                              v
-                                            output/fresh_leads.{md,json}
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320}}}%%
+flowchart TD
+    A["<b>Watchlist of 316 employers</b><br/><i>config/sources.yaml</i>"]
+    B["<b>Find each board's API</b><br/><i>ats_discovery</i>"]
+    C["<b>Poll the boards</b><br/>10 job board platforms, with rate limits<br/><i>ats_poller, ats_adapters</i>"]
+    D["<b>Record every posting</b><br/>first seen, last seen, closed<br/><i>store.py</i>"]
+    E["<b>Analyze</b><br/>reposting, time to close, trends<br/><i>sql/analysis</i>"]
+    F["<b>Filter</b><br/>title, location, years, pay, language<br/><i>ats_filters, eligibility</i>"]
+    G["<b>Score and queue leads</b><br/>dropped after 21 days<br/><i>ats_scoring, ats_leads</i>"]
+    H["<b>Grade with an LLM</b> (optional)<br/><i>llm_grader</i>"]
+    I["<b>Watch source health</b><br/>boards that break or go silent<br/><i>posting_presence, source_health</i>"]
+    A --> B --> C
+    C --> D --> E
+    C --> F --> G --> H
+    C --> I
 ```
 
 `posting_text.py` holds the offline text tools: HTML to text, "posted vs reposted" parsing, applicant count parsing, and a check that rejects a description that has absorbed other listings from the page around it.
