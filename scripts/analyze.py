@@ -49,7 +49,8 @@ ANALYSES = [
     ("08_trend_title_mix.sql", "Title mix of new postings by month (%)",
      "Same cohort. Keyword matches on the normalized title and location."),
     ("09_trend_open_postings.sql", "Open postings every 14 days (fixed cohort)",
-     "Full boards only. A posting never seen closing counts until a day after its last sighting."),
+     "Full boards only, split into the four companies that grew most and the rest. "
+     "A posting never seen closing counts until a day after its last sighting."),
     ("10_trend_company_change.sql", "Change in open postings across the cohort",
      "Warm-up end versus the start of the final week. top4_delta is the four biggest growers combined."),
     ("11_trend_company_movers.sql", "Biggest growers and shrinkers", ""),

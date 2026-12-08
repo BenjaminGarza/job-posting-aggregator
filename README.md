@@ -123,7 +123,7 @@ I imported my own poller's history into Postgres: 228,990 postings from 325 comp
 
 **One source distorted everything at first.** The first pass said the median posting closed in 7.6 days, and Lever postings almost all closed at exactly 7 days. That looked like a collector bug. The cause was one company: Jobgether, itself a job aggregator, accounted for 107,231 of the 112,204 Lever rows and rotates its listings about weekly. The numbers below exclude it (`--exclude-company Jobgether`).
 
-**Postings stay up a long time.** The median closed posting was up for 42 days (middle half: 17 to 67 days). By platform: Lever 64, Greenhouse 55, Ashby 49, SmartRecruiters 26. Among postings that could be watched for long enough, 74% were still up after 30 days, 47% after 60 and 39% after 90. For Greenhouse boards those shares were 83%, 66% and 53%.
+**Postings stay up a long time.** The median closed posting was up for 42 days (middle half: 17 to 67 days). By platform: Lever 64, Greenhouse 55, Ashby 49, SmartRecruiters 26. The SmartRecruiters figure comes from only two employers, Bosch and ServiceNow, so it describes those two companies more than the platform. Among postings that could be watched for long enough, 74% were still up after 30 days, 47% after 60 and 39% after 90. For Greenhouse boards those shares were 83%, 66% and 53%.
 
 **Roles get reposted.** 17,164 of 75,506 distinct (company, title) pairs appeared under more than one job id. Many of those are several openings posted the same day. Leaving same-day duplicates out, the median gap before the same title appears again is 19 days.
 
@@ -135,45 +135,45 @@ I imported my own poller's history into Postgres: 228,990 postings from 325 comp
 
 The watchlist grew during the window, so a raw count of postings over time mostly measures how many boards were being polled. The trend queries (`sql/analysis/07` to `13`) use a fixed cohort instead: the 186 companies polled from the first two weeks through the final week. They skip the first 14 days, when most postings found were the backlog already up on first poll.
 
-**New postings were flat, and open postings crept up.** The cohort posted about 1,800 to 2,000 new roles a week from mid-June to mid-November, with no upward or downward trend. The busiest week was the one before Thanksgiving (2,278), and Thanksgiving week itself fell to 1,245, about a third below normal.
+**New postings were flat.** The 186 companies posted about 1,800 to 2,000 new roles a week from mid-June to mid-November, with no upward or downward trend. The busiest week was the one before Thanksgiving (2,278), and Thanksgiving week itself fell to 1,245, about a third below normal.
 
 ```mermaid
 xychart-beta
-    title "New postings per week, 186-company cohort"
-    x-axis ["Jun 15", "Jun 22", "Jun 29", "Jul 6", "Jul 13", "Jul 20", "Jul 27", "Aug 3", "Aug 10", "Aug 17", "Aug 24", "Aug 31", "Sep 7", "Sep 14", "Sep 21", "Sep 28", "Oct 5", "Oct 12", "Oct 19", "Oct 26", "Nov 2", "Nov 9", "Nov 16", "Nov 23", "Nov 30"]
+    title "New postings per week, 186 companies (dip is Thanksgiving week)"
+    x-axis ["Jun", "​​", "​​​", "Jul", "​​​​​", "​​​​​​", "​​​​​​​", "Aug", "​​​​​​​​​", "​​​​​​​​​​", "​​​​​​​​​​​", "​​​​​​​​​​​​", "Sep", "​​​​​​​​​​​​​​", "​​​​​​​​​​​​​​​", "​​​​​​​​​​​​​​​​", "Oct", "​​​​​​​​​​​​​​​​​​", "​​​​​​​​​​​​​​​​​​​", "​​​​​​​​​​​​​​​​​​​​", "Nov", "​​​​​​​​​​​​​​​​​​​​​​", "​​​​​​​​​​​​​​​​​​​​​​​", "​​​​​​​​​​​​​​​​​​​​​​​​", "​​​​​​​​​​​​​​​​​​​​​​​​​"]
     y-axis "New postings" 0 --> 2400
     line [1746, 1893, 1627, 1909, 1833, 1961, 1753, 1893, 1825, 1803, 1752, 1860, 1653, 1934, 1989, 1812, 1991, 1850, 1915, 1807, 2060, 2034, 2278, 1245, 1568]
 ```
 
-The number of open postings on those boards rose 8% over the window, from 15,992 to 17,309.
+**Four companies account for all of the growth in open postings.** Open postings across the 186 companies rose 8%, from 15,992 to 17,309. ServiceNow, Cloudflare, Stripe and Anthropic nearly doubled theirs, adding 1,393, which is more than the whole net gain. The other 182 companies stayed flat and ended 76 below where they started; 67 of them grew and 101 shrank.
 
 ```mermaid
 xychart-beta
-    title "Open postings, 186-company cohort (axis starts at 15,000)"
+    title "Open postings at ServiceNow, Cloudflare, Stripe and Anthropic"
     x-axis ["Jun 13", "Jun 27", "Jul 11", "Jul 25", "Aug 8", "Aug 22", "Sep 5", "Sep 19", "Oct 3", "Oct 17", "Oct 31", "Nov 14", "Nov 28"]
-    y-axis "Open postings" 15000 --> 18000
-    line [15992, 16159, 16201, 16448, 16532, 16676, 16605, 17059, 17107, 17269, 17341, 17473, 17328]
+    y-axis "Open postings" 0 --> 3500
+    line [1550, 1581, 1665, 1778, 1839, 2043, 2112, 2398, 2566, 2614, 2702, 2839, 2946]
 ```
-
-**Four companies account for all of the growth.** 67 companies ended with more open postings than they started with and 101 ended with fewer. ServiceNow, Cloudflare, Stripe and Anthropic together added 1,393 open postings, more than the cohort's whole net gain of 1,317. The other 182 companies combined ended slightly below where they started.
 
 ```mermaid
 xychart-beta
-    title "Change in open postings, mid-June to end of November"
-    x-axis ["ServiceNow", "Cloudflare", "Stripe", "Anthropic", "Qualtrics", "Formlabs"]
-    y-axis "Added postings" 0 --> 600
-    bar [537, 347, 269, 240, 130, 116]
+    title "Open postings at the other 182 companies"
+    x-axis ["Jun 13", "Jun 27", "Jul 11", "Jul 25", "Aug 8", "Aug 22", "Sep 5", "Sep 19", "Oct 3", "Oct 17", "Oct 31", "Nov 14", "Nov 28"]
+    y-axis "Open postings" 0 --> 16000
+    line [14442, 14578, 14536, 14670, 14693, 14633, 14493, 14661, 14541, 14655, 14639, 14634, 14382]
 ```
 
-**About half of postings are gone by eight weeks, and about a third never seem to come down.** The share of postings still up drops steadily for the first two months (76% at four weeks, 49% at eight) and then flattens: 39% were still up at 13 weeks and 36% at 18. Postings that stay up for months are probably evergreen roles that a company keeps open all year, though the data cannot tell those apart from roles that are slow to fill. This curve counts every full board, not only the cohort, and uses the same lost-track rule as above.
+**About half of postings are still up three months after they go up.** Leaving out Bosch (explained below), 82% of postings were still up at four weeks, 64% at eight, 51% at thirteen and 45% at eighteen. The decline slows over time, so postings that last a few months tend to stay up much longer; those are probably roles a company keeps open all year, though the data cannot tell them apart from roles that are slow to fill. The curve counts every full board, not only the 186 companies, and uses the same lost-track rule as above.
 
 ```mermaid
 xychart-beta
-    title "Share of postings still up, by days since posted"
+    title "Percent of postings still up, by days since posted (Bosch excluded)"
     x-axis "Days since posted" ["0", "7", "14", "21", "28", "35", "42", "49", "56", "63", "70", "77", "84", "91", "98", "105", "112", "119", "126"]
     y-axis "Still up (%)" 0 --> 100
-    line [100, 93.4, 87.4, 82.0, 76.2, 70.9, 66.1, 56.3, 49.1, 46.3, 43.9, 41.9, 40.3, 39.0, 38.0, 37.0, 36.2, 35.9, 35.6]
+    line [100.0, 95.4, 90.8, 86.8, 81.9, 77.4, 73.0, 68.3, 64.3, 60.6, 57.4, 54.6, 52.5, 50.5, 49.0, 47.6, 46.5, 45.8, 45.1]
 ```
+
+**One employer takes every posting down at eight weeks.** Bosch, about a fifth of these postings, closed essentially all of them by day 56: of more than 15,000 closed Bosch postings, 17 lasted longer. That looks like a fixed expiry date, not hiring, and it is why the curve leaves Bosch out (`scripts/analyze.py --exclude-company Jobgether --exclude-company "Bosch Group"`). With Bosch included, the shares still up at 30, 60 and 90 days are the 74%, 47% and 39% given earlier.
 
 **Security engineers and recruiters rose; backend, DevOps and sales prospecting roles fell.** Titles are grouped into families (level words, numbers and team suffixes removed, so "Senior Software Engineer II, Payments" counts as "software engineer"), and each family's new postings are compared between the first and second half of the window, which had nearly equal totals (21,907 and 22,568). The table keeps families with at least 60 postings across 5 or more companies, and leaves out changes where one employer made up more than half of the swing (that dropped "analyst", which rose 250% almost entirely at one company).
 

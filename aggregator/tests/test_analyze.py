@@ -305,10 +305,11 @@ def test_trend_title_mix(conn):
 
 def test_trend_open_postings_and_company_change(conn):
     add_trend_dataset(conn)
-    stock = [(r["as_of"].isoformat(), r["open_postings"])
+    stock = [(r["as_of"].isoformat(), r["open_postings"], r["top4_open"], r["others_open"])
              for r in result(conn, "09_trend_open_postings.sql")]
-    assert stock == [("2026-01-15", 2), ("2026-01-29", 2), ("2026-02-12", 3),
-                     ("2026-02-26", 2), ("2026-03-12", 3)]
+    # Stay is the only cohort company, so it is the whole top four and others is zero.
+    assert stock == [("2026-01-15", 2, 2, 0), ("2026-01-29", 2, 2, 0), ("2026-02-12", 3, 3, 0),
+                     ("2026-02-26", 2, 2, 0), ("2026-03-12", 3, 3, 0)]
     (change,) = result(conn, "10_trend_company_change.sql")
     assert (change["companies"], change["grew"], change["shrank"]) == (1, 1, 0)
     assert (change["open_start"], change["open_end"]) == (2, 3)

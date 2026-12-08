@@ -18,10 +18,26 @@ cohort AS (
 c AS (
     SELECT p.* FROM postings p JOIN cohort USING (company), bounds b
     WHERE p.first_seen >= b.warm_end
+),
+company_open AS (
+    SELECT p.company,
+           count(*) FILTER (WHERE p.first_seen <= b.warm_end
+                            AND coalesce(p.closed_at, p.last_seen + interval '1 day') > b.warm_end) AS open_start,
+           count(*) FILTER (WHERE p.first_seen <= b.tail_start
+                            AND coalesce(p.closed_at, p.last_seen + interval '1 day') > b.tail_start) AS open_end
+    FROM postings p JOIN cohort USING (company), bounds b
+    WHERE NOT p.partial_board
+    GROUP BY p.company
+),
+top4 AS (
+    SELECT company FROM company_open ORDER BY open_end - open_start DESC, company LIMIT 4
 )
--- Postings up on the cohort's full boards every 14 days. A posting counts from first_seen
--- until closed_at, or until a day after its last sighting if it was never seen closing.
+-- Postings up on the cohort's full boards every 14 days, split into the four companies
+-- that grew the most and everyone else. A posting counts from first_seen until closed_at,
+-- or until a day after its last sighting if it was never seen closing.
 SELECT d::date AS as_of,
+       count(*) FILTER (WHERE p.company IN (SELECT company FROM top4))     AS top4_open,
+       count(*) FILTER (WHERE p.company NOT IN (SELECT company FROM top4)) AS others_open,
        count(*) AS open_postings
 FROM bounds b
 CROSS JOIN LATERAL generate_series(b.warm_end, b.tail_start, interval '14 days') AS d
